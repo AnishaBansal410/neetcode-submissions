@@ -1,0 +1,46 @@
+class MyStack {
+    Queue<Integer> q;
+    Queue<Integer> tmp;
+
+    public MyStack() {
+        q = new LinkedList<>();
+        tmp = new LinkedList<>();
+    }
+    
+    public void push(int x) {
+        while(!q.isEmpty()){
+            tmp.offer(q.poll());
+        }
+        q.offer(x);
+        while(!tmp.isEmpty()){
+            q.offer(tmp.poll());
+        }
+    }
+    
+    public int pop() {
+        if(q.isEmpty()){
+            return -1;
+        }
+        return q.poll();
+    }
+    
+    public int top() {
+        if(q.isEmpty()){
+            return -1;
+        }
+        return q.peek();        
+    }
+    
+    public boolean empty() {
+        return q.isEmpty();
+    }
+}
+
+/**
+ * Your MyStack object will be instantiated and called as such:
+ * MyStack obj = new MyStack();
+ * obj.push(x);
+ * int param_2 = obj.pop();
+ * int param_3 = obj.top();
+ * boolean param_4 = obj.empty();
+ */
