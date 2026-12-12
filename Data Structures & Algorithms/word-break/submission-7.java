@@ -1,0 +1,27 @@
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        boolean[] dp = new boolean[s.length()+1];
+
+        HashSet<String> set = new HashSet<>();
+
+        for(String st:wordDict){
+            set.add(st);
+        }
+
+        dp[0]=true;
+
+        for(int i=0;i<s.length()+1;i++){
+            if(!dp[i]){
+                continue;
+            }
+
+            for(int j=i;j<=s.length();j++){
+                if(set.contains(s.substring(i,j))){
+                    dp[j]=true;
+                }
+            }
+        }
+
+        return dp[s.length()];
+    }
+}
